@@ -5,7 +5,7 @@
 <h3 align="center">Pickwave for Chrome and Edge · Share a find without leaving the video</h3>
 <p align="center"><a href="README.md">简体中文</a>　·　<strong>English</strong></p>
 <p align="center">
-  <a href="https://github.com/LopoaySyen/pickwave-extension/archive/refs/heads/main.zip"><strong>Download ZIP ↓</strong></a>　·　<a href="#install">Install</a>　·　<a href="https://github.com/LopoaySyen/pickwave/blob/main/README.en.md">Website source</a>　·　<a href="LICENSE">MITNC-1.1</a>
+  <a href="https://github.com/LopoaySyen/pickwave-extension/releases/latest/download/pickwave-extension.zip"><strong>Download ZIP ↓</strong></a>　·　<a href="https://github.com/LopoaySyen/pickwave-extension/releases">Releases</a>　·　<a href="#install">Install</a>　·　<a href="https://github.com/LopoaySyen/pickwave/blob/main/README.en.md">Website source</a>　·　<a href="LICENSE">MITNC-1.1</a>
 </p>
 
 Found a slow train to the sea that both *Movie night* and *Day trips* would love? Click the cat in your toolbar, check the title and link, add a note and choose your groups.
@@ -19,9 +19,9 @@ Found a slow train to the sea that both *Movie night* and *Day trips* would love
 
 Use desktop **Chrome or Edge**. The download is ready to load. No build or Node.js installation is required.
 
-1. [Download the ZIP](https://github.com/LopoaySyen/pickwave-extension/archive/refs/heads/main.zip), unzip it and keep the folder.
+1. [Download the latest release](https://github.com/LopoaySyen/pickwave-extension/releases/latest/download/pickwave-extension.zip) and extract `pickwave-extension.zip` into a folder you plan to keep.
 2. Open `edge://extensions` or `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked**, then select the **`extension` folder** inside the extracted directory. It contains `manifest.json`. Pin Pickwave to your toolbar.
+3. Choose **Load unpacked**, select **the folder that directly contains `manifest.json`**, then pin Pickwave to your toolbar.
 4. Click the cat, paste the URL of your Pickwave site and choose **Connect and save**. Grant access and sign in to the site with this browser profile. Return to a video and reopen the extension.
 
 [Running Pickwave locally?](https://github.com/LopoaySyen/pickwave/blob/main/README.en.md#run-locally) The default address is `http://127.0.0.1:5173`. To switch sites, use **Extension settings → Pickwave site → Change**. Accounts and history stay separate. Enable auto-mark again after switching.
