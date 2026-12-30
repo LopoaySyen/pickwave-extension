@@ -1,0 +1,11 @@
+{
+  "name": "pickwave-extension",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "github:LopoaySyen/pickwave-extension",
+  "scripts": {
+    "test": "node --test tests/extension.test.mjs"
+  }
+}

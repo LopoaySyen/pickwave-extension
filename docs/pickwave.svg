@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 250" width="1120" height="250" role="img" aria-labelledby="title">
+  <title id="title">Pickwave</title>
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <circle cx="6" cy="6" r="2.1" fill="#ecab38"/>
+    </pattern>
+    <path id="spark" d="M0 -20 Q2 -3 15 0 Q2 2 0 20 Q-3 3 -15 0 Q-2 -3 0 -20Z"/>
+    <path id="ticket" d="M-92 -49H92Q101 -49 101 -40V-13A13 13 0 0 0 101 13V40Q101 49 92 49H-92Q-101 49 -101 40V13A13 13 0 0 0 -101 -13V-40Q-101 -49 -92 -49Z"/>
+    <clipPath id="edge"><rect x="2" y="2" width="1116" height="246" rx="30"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="#fed763" d="M0 0H1120V250H0Z"/>
+    <ellipse cx="2" cy="247" rx="248" ry="128" fill="url(#dots)"/>
+    <ellipse cx="1093" cy="-10" rx="233" ry="120" fill="url(#dots)"/>
+    <g transform="translate(87 42) rotate(-7 90 84) scale(2.92)">
+
+<g stroke="#231f1a" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#231f1a" stroke-width="3" d="M4 30 7 8Q8 2 13 5L24 12Q32 10 40 12L52 5Q57 2 57 8L60 30C66 49 50 56 32 56S-1 49 4 30Z"/>
+<path fill="#fa8878" stroke="none" d="m10 18 1-9 8 6Zm43 0-1-9-8 6Z"/>
+<g transform="rotate(-5 32 32)">
+<path fill="#fffaf0" stroke-width="2" d="M3 24Q3 21 6 21H58Q61 21 61 24L58 37Q57 41 52 41H39Q35 41 34 36Q32 30 30 36Q29 41 24 41H12Q7 41 6 37Z"/>
+<path fill="#14b9dc" stroke="none" d="M9 26H28L25 36H12Z"/>
+<path fill="#ff4936" stroke="none" d="M36 26H55L52 36H39Z"/>
+<path d="M19 28 15 34M45 28 41 34" stroke="white" stroke-width="2.5"/>
+</g>
+<path d="M27 45Q29 48 32 45Q35 48 37 45" fill="none" stroke="white" stroke-width="2.5"/>
+</g>
+    </g>
+    <g fill="none" stroke="#231f1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M62 96l-22 -6M72 80L47 57M87 67L74 40"/>
+      <use href="#spark" transform="translate(304 54)" fill="#fffaf0" stroke-width="3.5"/>
+      <use href="#spark" transform="translate(64 186) scale(.68)" fill="#231f1a"/>
+      <g transform="rotate(-3 556 128)">
+        <text x="547" y="157" stroke-width="2" fill="#231f1a" text-anchor="middle" font-family="Inter, Arial Black, Arial, sans-serif" font-size="98" font-weight="900" letter-spacing="-3.5">Pickwave</text>
+        <path fill="#fc533d" stroke="none" d="M445 188Q574 159 737 183Q752 186 739 191Q613 178 446 195Q435 194 445 188Z"/>
+      </g>
+      <path d="M750 60q65 -53 79 -12c7 21 -30 23 -25 -1q5 -21 43 -21" stroke-width="3" stroke-dasharray="6 9"/>
+      <g transform="translate(932 120) rotate(11)">
+        <use href="#ticket" transform="translate(0 6)" fill="#231f1a"/>
+        <use href="#ticket" fill="#ff5a43"/>
+      </g>
+      <g transform="translate(930 136) rotate(-13)">
+        <use href="#ticket" transform="translate(0 6)" fill="#231f1a"/>
+        <use href="#ticket" fill="#fffaf0"/>
+        <path d="M45 -47V47" stroke-dasharray="7 7" stroke-width="3.5"/>
+        <path d="M61 -32v64m7 -64v64m11 -64v64" stroke-width="3"/>
+        <path d="M73 -32v64" stroke-width="2"/>
+        <circle cx="-24" cy="0" r="32" fill="#fed763" stroke-width="4"/>
+        <path d="M-32 -15L-8 0L-32 15Z" fill="#231f1a"/>
+      </g>
+      <use href="#spark" transform="translate(1066 153)" fill="#fffaf0" stroke-width="3.5"/>
+      <use href="#spark" transform="translate(808 204) scale(.6)" fill="#231f1a"/>
+    </g>
+  </g>
+  <rect x="2" y="2" width="1116" height="246" rx="30" fill="none" stroke="#231f1a" stroke-width="4"/>
+</svg>

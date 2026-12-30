@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Pickwave</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <a id="brand" class="brand" target="_blank" rel="noopener"><img src="icon48.png" alt="">Pickwave</a>
+    <button id="language" aria-label="中文 / English">EN</button>
+    <a id="account" target="_blank" rel="noopener" hidden></a>
+    <button id="settings" aria-label="扩展设置 / Settings" aria-controls="preferences" aria-expanded="false" hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 7h9m6 0h3M3 17h3m6 0h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/>
+      </svg>
+    </button>
+  </header>
+  <form id="preferences" hidden>
+    <h1 data-en="Extension settings">扩展设置</h1>
+    <div id="destination" class="between" hidden>
+      <div><span class="hint" data-en="Pickwave site">当前站点</span><strong id="site-name"></strong></div>
+      <button type="button" id="change-site" data-en="Change">更改</button>
+    </div>
+    <div class="between">
+      <h2 data-en="Mark as watched">自动标记看过</h2>
+      <button type="button" id="defaults" data-en="Reset to defaults">恢复默认</button>
+    </div>
+    <p class="hint" data-en="Choose one or both. The first condition met counts.">可以只选一项。两项都选时，满足任一项就标记看过。</p>
+    <div class="rules">
+      <div class="rule">
+        <label class="check"><input id="by-time" type="checkbox" checked aria-controls="seconds"><span data-en="Playback time">播放时长</span></label>
+        <input id="seconds" type="number" inputmode="numeric" required min="30" step="1" value="30" aria-label="播放秒数 / Playback seconds">
+        <label for="seconds" data-en="sec">秒</label>
+      </div>
+      <div class="rule">
+        <label class="check"><input id="by-percent" type="checkbox" checked aria-controls="percent"><span data-en="Video watched">观看比例</span></label>
+        <input id="percent" type="number" inputmode="numeric" required min="1" max="100" step="1" value="65" aria-label="观看百分比 / Percentage watched">
+        <label for="percent">%</label>
+      </div>
+    </div>
+    <p class="hint" id="rule-preview" aria-live="polite"></p>
+    <p class="hint" data-en="Applies to sites with auto-mark enabled. Only visible playback counts. Skipping ahead adds no time.">仅对已开启自动标记的平台生效。只统计前台播放，拖动跳过的部分不计入。</p>
+    <div class="connect-actions">
+      <button type="button" id="discard" data-en="Cancel">取消</button>
+      <button type="submit" id="save-rules" class="primary" data-en="Save settings">保存设置</button>
+    </div>
+  </form>
+  <main id="content">
+  <form id="setup" hidden>
+    <h1 data-en="Connect to Pickwave">连接你的放映室</h1>
+    <p data-en="Enter the Pickwave site you use. Picks and watch history go to that site.">填写你使用的 Pickwave 站点地址。推荐和观看记录会同步到这个站点。</p>
+    <label class="sub" for="site" data-en="Pickwave site address">Pickwave 站点地址</label>
+    <input id="site" type="text" inputmode="url" spellcheck="false" autocomplete="url" required placeholder="输入或粘贴站点地址" data-hint="Enter or paste your site URL">
+    <p id="site-help" class="hint" data-en="Sign in to this site in the same browser to use your account.">扩展会使用你在当前浏览器中登录该站点的账号。</p>
+    <div class="connect-actions">
+      <button type="button" id="cancel" hidden data-en="Cancel">取消</button>
+      <button class="primary" id="connect" type="submit" data-en="Connect and save">连接并保存</button>
+    </div>
+  </form>
+  <section id="notice" aria-live="polite">
+    <img src="icon128.png" alt="">
+    <h2 id="notice-title" data-en="Getting your pick ready…">正在读取当前内容…</h2>
+    <p id="notice-body"></p>
+    <a class="primary" id="go" target="_blank" rel="noopener" hidden></a>
+  </section>
+  <form id="pick" hidden>
+    <div class="heading">
+      <h1 id="headline" data-en="Recommend">推荐内容</h1>
+      <span id="platform"></span>
+    </div>
+    <div class="preview">
+      <div class="cover"><img id="cover" src="icon48.png" alt=""></div>
+      <div class="title">
+        <textarea required id="title" rows="2" maxlength="200" aria-label="标题 / Title" data-hint="Content title" placeholder="请填写标题"></textarea>
+        <div id="summary"></div>
+      </div>
+    </div>
+    <div class="between caption">
+      <details id="metadata">
+        <summary data-en="Details & link">内容信息与链接</summary>
+        <div class="fields">
+          <label><span data-en="Category">分类</span><select id="kind"></select></label>
+          <label class="creator"><span data-en="Creator">创作者</span><input id="creator" maxlength="64"></label>
+          <label class="creator"><span data-en="Length">时长</span><input id="duration" placeholder="08:30" maxlength="10"></label>
+          <label class="film"><span data-en="Year">年份</span><input id="year" type="number" min="1880" max="2100"></label>
+        </div>
+        <label class="url"><span data-en="Link">链接</span><input type="url" id="url" required readonly></label>
+      </details>
+      <button type="button" id="mark" hidden></button>
+    </div>
+    <div class="between">
+      <label for="note" class="sub" data-en="Your note">推荐语</label>
+      <label class="check"><input id="publish" type="checkbox" checked><span data-en="Show anonymously in Public">在广场匿名展示</span></label>
+    </div>
+    <textarea id="note" maxlength="260" rows="2" placeholder="哪一点最打动你？（选填）" data-hint="What made it worth sharing? (optional)"></textarea>
+    <div class="sub" data-en="Share with">同步范围</div>
+    <div class="scope">
+      <button id="all" type="button" aria-pressed="true"><span data-en="All groups">所有群组</span><small id="count"></small></button>
+      <button id="some" type="button" aria-pressed="false"><span data-en="Selected groups">指定群组</span></button>
+    </div>
+    <div id="clubs" hidden></div>
+    <label class="check watched"><input id="seen" type="checkbox" checked><span data-en="I’ve already watched this">我已经看过了</span></label>
+    <p class="hint" id="privacy" data-en="Public picks hide your name. Groups can see your name and link.">广场不显示你的昵称。群友可以看到你的昵称和链接。</p>
+    <button id="submit" type="submit" class="primary" data-en="Share pick">提交推荐</button>
+  </form>
+  <section id="sync" hidden>
+    <div class="between">
+      <label for="auto" id="sync-label"></label>
+      <button type="button" id="auto" role="switch" aria-checked="false" aria-labelledby="sync-label"></button>
+    </div>
+    <p class="hint"><span id="rule-summary"></span> <button type="button" id="edit-rules" data-en="Edit">调整规则</button></p>
+    <p class="hint" data-en="Only matched picks sync. Unmatched links stay local.">只标记已收录的内容。未匹配的链接不会上传。</p>
+  </section>
+  </main>
+  <div id="error" role="alert" hidden></div>
+</body>
+</html>
