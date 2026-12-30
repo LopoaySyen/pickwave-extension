@@ -74,6 +74,54 @@ test("permission and verification precede switching sites and turning off auto-m
   assert(removed.includes(before + "/*") && removed.includes(video))
 })
 
+test("changing only the port keeps the host permission for the new site", async t => {
+  const grant = "http://127.0.0.1/*"
+  const removed = []
+  globalThis.chrome = {
+    permissions: {
+      contains: async () => true,
+      request: async ({ origins }) => { assert.deepEqual(origins, [grant]); return true },
+      remove: async ({ origins }) => removed.push(...origins),
+    },
+    storage: { local: { set: async () => {} } },
+    scripting: {
+      getRegisteredContentScripts: async () => [{ matches: [grant] }],
+      unregisterContentScripts: async () => {},
+    },
+  }
+  t.after(() => { delete globalThis.chrome })
+  await saveSite("http://127.0.0.1:8986", "http://127.0.0.1:5173",
+    async () => ({ data: { shows: [], clubs: [], picks: [] } }))
+  assert.deepEqual(removed, [])
+})
+
+test("only a live connection answers the site's notice probe", async () => {
+  const document = new EventTarget(), window = new EventTarget()
+  let connected = false, changed
+  const runtime = {
+    id: "test",
+    sendMessage: async ({ type }) => { assert.equal(type, "connected"); return connected },
+  }
+  const chrome = { runtime, storage: { onChanged: { addListener: fn => { changed = fn } } } }
+  runInNewContext(source("connection.js"), { chrome, document, window, Event })
+  const answers = () => !document.dispatchEvent(new Event("pickwave:probe", { cancelable: true }))
+  await new Promise(setImmediate)
+  assert.equal(answers(), false)
+  connected = true
+  changed({ site: {} }, "local")
+  await new Promise(setImmediate)
+  assert.equal(answers(), true)
+  connected = false
+  window.dispatchEvent(new Event("focus"))
+  await new Promise(setImmediate)
+  assert.equal(answers(), false)
+  connected = true
+  changed({ site: {} }, "local")
+  await new Promise(setImmediate)
+  runtime.id = undefined
+  assert.equal(answers(), false)
+})
+
 // Drive the packaged content script with a visible video and a controllable clock.
 async function player(duration, rate = 1, rules, firstFrame = 0) {
   const listeners = {}

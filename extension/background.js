@@ -1,6 +1,33 @@
 import { siteGrant } from "./site.js"
 import { canWatch, scriptId, originPattern, recordPlayback, requestClub } from "./core.js"
 
+const siteScript = "pickwave-connection"
+
+async function connectSite() {
+  const { site } = await chrome.storage.local.get("site")
+  if (!site || !await chrome.permissions.contains(siteGrant(site))) return
+  const { origins } = siteGrant(site)
+  const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: [siteScript] })
+  if (!scripts.length) {
+    await chrome.scripting.registerContentScripts([{
+      id: siteScript, matches: origins, js: ["connection.js"], runAt: "document_start",
+    }])
+  }
+  // Registration covers future navigations. Also update already-open Pickwave tabs.
+  const tabs = await chrome.tabs.query({ url: origins })
+  await Promise.allSettled(tabs.filter(tab => tab.url && new URL(tab.url).origin === site)
+    .map(tab => chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["connection.js"] })))
+}
+
+chrome.runtime.onInstalled.addListener(connectSite)
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.site) connectSite()
+})
+chrome.permissions.onAdded.addListener(async ({ origins }) => {
+  const { site } = await chrome.storage.local.get("site")
+  if (site && origins?.includes(siteGrant(site).origins[0])) await connectSite()
+})
+
 chrome.permissions.onRemoved.addListener(async ({ origins }) => {
   if (!origins?.length) return
   const scripts = await chrome.scripting.getRegisteredContentScripts()
@@ -20,6 +47,12 @@ async function playback(message, sender) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if (message.type === "connected") {
+    chrome.storage.local.get("site").then(({ site }) =>
+      !!site && sender.frameId === 0 && sender.origin === site && chrome.permissions.contains(siteGrant(site))
+    ).then(respond, () => respond(false))
+    return true
+  }
   if (message.type !== "played") return
   playback(message, sender).then(respond, () => respond("offline"))
   return true

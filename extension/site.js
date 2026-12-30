@@ -13,7 +13,9 @@ export function siteOrigin(value) {
 }
 
 export function siteGrant(site) {
-  return { origins: [site + "/*"] }
+  // Browser match patterns cover a host. Connection status still checks the full origin.
+  const url = new URL(site)
+  return { origins: [url.protocol + "//" + url.hostname + "/*"] }
 }
 
 export async function saveSite(site, previous, verify) {
@@ -33,8 +35,8 @@ export async function saveSite(site, previous, verify) {
     const scripts = await chrome.scripting.getRegisteredContentScripts()
     if (scripts.length) await chrome.scripting.unregisterContentScripts()
     await chrome.storage.local.set({ site })
-    const removed = new Set([previous + "/*", ...scripts.flatMap(s => s.matches)])
-    removed.delete(site + "/*")
+    const removed = new Set([...siteGrant(previous).origins, ...scripts.flatMap(s => s.matches)])
+    removed.delete(grant.origins[0])
     if (removed.size) await chrome.permissions.remove({ origins: [...removed] })
   } else {
     await chrome.storage.local.set({ site })

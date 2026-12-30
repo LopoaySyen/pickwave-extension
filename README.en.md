@@ -26,6 +26,8 @@ Use desktop **Chrome or Edge**. The download is ready to load. No build or Node.
 
 [Running Pickwave locally?](https://github.com/LopoaySyen/pickwave/blob/main/README.en.md#run-locally) The default address is `http://127.0.0.1:5173`. To switch sites, use **Extension settings → Pickwave site → Change**. Accounts and history stay separate. Enable auto-mark again after switching.
 
+Starting with v1.3.0, connecting hides the install reminder on that site. The setup guide stays in the footer. Switching sites restores the reminder on the previous site unless you dismissed it yourself.
+
 ## Choose your audience
 
 - **All groups** includes groups you create or join later. Use **Selected groups** to limit a pick to specific groups. Change your mind later in **My library → My picks** on the website.
