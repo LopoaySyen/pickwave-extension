@@ -23,6 +23,15 @@ function play(url, data = { user: account, shows: [entry] }) {
   }).then(status => ({ status, calls }))
 }
 
+test("the package and browser agree on the release and beta build number", () => {
+  const manifest = JSON.parse(source("manifest.json"))
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
+  assert.equal(manifest.version_name, pkg.version)
+  const beta = /^1\.0\.0-beta\.([1-9]\d*)$/.exec(pkg.version)
+  if (beta) assert.equal(manifest.version, `1.0.0.${beta[1]}`)
+  else assert.equal(pkg.version, "1.0.0-rc")
+})
+
 test("the extension starts without host, history or cookie access", () => {
   const manifest = JSON.parse(source("manifest.json"))
   assert.deepEqual(manifest.host_permissions ?? [], [])

@@ -17,16 +17,16 @@
 
 ## 安装
 
-适用于桌面版 **Chrome 和 Edge**。下载的文件已经可以加载，无需安装 Node.js。
+当前为 **Beta 测试版**，适用于桌面版 **Chrome 和 Edge**。下载后解压即可加载，无需安装 Node.js。
 
-1. 打开 [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases)，在最新版本的 **Assets** 中选择 `pickwave-extension.zip`。下载后解压到打算长期保留的文件夹。
+1. 打开 [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases)，在最新测试版的 **Assets** 中选择 `pickwave-extension.zip`。下载后解压到打算长期保留的文件夹。
 2. 打开 `edge://extensions` 或 `chrome://extensions`，开启「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择**能直接看到 `manifest.json` 的文件夹**，再将 Pickwave 固定到工具栏。
 4. 点黑猫，粘贴你使用的 Pickwave 站点地址，点击「连接并保存」并确认浏览器授权。用同一个浏览器配置文件登录该站点，回到视频页重新打开扩展。
 
 如果你使用[自己的本地站点](https://github.com/LopoaySyen/pickwave#本地运行)，默认地址是 `http://127.0.0.1:5173`。换站点时，点右上角「扩展设置 → 当前站点 → 更改」。账号和记录不会跨站迁移，自动标记需要重新开启。
 
-连接成功后，当前站点首页的安装提醒会自动隐藏，页脚仍可打开安装指南。切换站点后，原站点会恢复提醒，手动关闭过的提醒会保持关闭。此功能需要扩展 v1.3.0 或更高版本。
+从 `1.0.0-beta.2` 起，扩展连接本站后，首页会自动隐藏安装提醒。切换到其他站点后，原站点会恢复提醒。手动关闭只对本次浏览器会话有效，页脚随时可以打开安装指南。
 
 ## 把好内容发给谁？
 
@@ -50,6 +50,8 @@
 误标了可以在网站的「节目管理 → 看过」中撤销。站内点击观看链接时的自动标记与扩展的播放检测各自独立。
 
 ## 开发与许可
+
+正式上线前，每次发布只递增 `1.0.0-beta.N` 的序号，并在 GitHub 上标为预发布。正式上线时才使用 `1.0.0-rc`。请保持 `package.json` 的 `version` 与扩展清单的 `version_name` 一致。清单中的 `version` 使用纯数字，每次发布递增末段。
 
 直接加载 [extension](extension) 目录即可开发。修改后在扩展管理页重新加载，再刷新视频页。测试使用 Node.js 22.13 或更新版本，运行 `npm test`，无需安装额外依赖。
 

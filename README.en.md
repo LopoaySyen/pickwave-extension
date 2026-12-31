@@ -17,16 +17,16 @@ Found a slow train to the sea that both *Movie night* and *Day trips* would love
 
 ## Install
 
-Use desktop **Chrome or Edge**. The download is ready to load. No build or Node.js installation is required.
+The **beta** runs in desktop **Chrome and Edge**. Extract the download and load it directly. No build or Node.js installation is required.
 
-1. Visit [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases) and choose `pickwave-extension.zip` under **Assets** in the latest release. Extract it into a folder you plan to keep.
+1. Visit [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases) and choose `pickwave-extension.zip` under **Assets** in the newest beta. Extract it into a folder you plan to keep.
 2. Open `edge://extensions` or `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked**, select **the folder that directly contains `manifest.json`**, then pin Pickwave to your toolbar.
 4. Click the cat, paste the URL of your Pickwave site and choose **Connect and save**. Grant access and sign in to the site with this browser profile. Return to a video and reopen the extension.
 
 [Running Pickwave locally?](https://github.com/LopoaySyen/pickwave/blob/main/README.en.md#run-locally) The default address is `http://127.0.0.1:5173`. To switch sites, use **Extension settings → Pickwave site → Change**. Accounts and history stay separate. Enable auto-mark again after switching.
 
-Starting with v1.3.0, connecting hides the install reminder on that site. The setup guide stays in the footer. Switching sites restores the reminder on the previous site unless you dismissed it yourself.
+Starting with `1.0.0-beta.2`, connecting hides the install reminder on that site. Switching sites restores the reminder on the previous site. Dismissing it manually lasts only for the current browser session. The setup guide stays in the footer.
 
 ## Choose your audience
 
@@ -50,6 +50,8 @@ The extension reads the catalog and matches links in your browser. **No match me
 Undo a mark in **My library → Watched**. The website has a separate setting for marking a title when you open its watch link.
 
 ## Development and license
+
+Before launch, increment only the number in `1.0.0-beta.N` and mark each GitHub release as a pre-release. Reserve `1.0.0-rc` for launch. Keep the package version and the manifest’s `version_name` in sync. Increment the last component of the numeric manifest `version` for each release.
 
 Load [extension](extension) directly. After editing, reload the extension and refresh the video page. Run `npm test` with Node.js 22.13 or later. The tests have no third-party dependencies.
 
