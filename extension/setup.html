@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>连接你的放映室 · Pickwave</title>
+  <link rel="icon" href="icon32.png">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="setup.js"></script>
+</head>
+<body class="setup-page">
+  <main>
+    <header>
+      <span class="brand"><img src="icon48.png" alt="">Pickwave</span>
+      <button id="language" aria-label="中文 / English">EN</button>
+    </header>
+    <form id="setup" hidden>
+      <h1 data-en="Connect to Pickwave">连接你的放映室</h1>
+      <p data-en="Enter your Pickwave address and allow access when prompted. We'll check your sign-in automatically.">填写站点地址，在浏览器提示时允许访问。授权后，扩展会自动连接并检查登录状态。</p>
+      <label class="sub" for="site" data-en="Pickwave site address">Pickwave 站点地址</label>
+      <input id="site" type="text" inputmode="url" spellcheck="false" autocomplete="url" required autofocus
+        placeholder="输入或粘贴站点地址" aria-describedby="site-help">
+      <p id="site-help" data-en="Use the same browser profile you use to sign in to Pickwave.">扩展会使用你在当前浏览器中登录该站点的账号。</p>
+      <div id="status" role="status" aria-live="polite" hidden>
+        <strong id="state"></strong>
+        <p id="detail"></p>
+      </div>
+      <div class="connect-actions">
+        <button type="button" id="cancel" hidden data-en="Cancel">取消</button>
+        <button class="primary" id="connect" type="submit" data-en="Connect and save">连接并保存</button>
+        <button type="button" id="check" hidden data-en="Check again">重新检测</button>
+        <a class="primary" id="login" target="_blank" rel="noopener" hidden data-en="Sign in on Pickwave ↗">去站点登录 ↗</a>
+        <button class="primary" id="done" type="button" hidden data-en="Done">完成</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

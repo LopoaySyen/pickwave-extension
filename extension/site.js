@@ -21,11 +21,14 @@ export function siteGrant(site) {
 export async function saveSite(site, previous, verify) {
   const grant = siteGrant(site)
   const existing = chrome.permissions.contains(grant)
+  // Keep request() in the submit gesture, before any awaited work.
   if (!await chrome.permissions.request(grant)) return false
+  let account
   try {
     const { data } = await verify(site)
     if (!Array.isArray(data?.shows) || !Array.isArray(data?.clubs) || !Array.isArray(data?.picks))
       throw Error("Invalid Pickwave response")
+    account = data.user?.name || null
   } catch (error) {
     if (!await existing) await chrome.permissions.remove(grant)
     throw error
@@ -41,5 +44,5 @@ export async function saveSite(site, previous, verify) {
   } else {
     await chrome.storage.local.set({ site })
   }
-  return true
+  return { account }
 }

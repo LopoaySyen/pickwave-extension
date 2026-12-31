@@ -17,12 +17,15 @@ Found a slow train to the sea that both *Movie night* and *Day trips* would love
 
 ## Install
 
-The **`1.0.0-rc` launch release** runs in desktop **Chrome and Edge**. Extract the download and load it directly. No build or Node.js installation is required.
+**`1.0.0-rc.1`** runs in desktop **Chrome and Edge**. Extract the download and load it directly. No build or Node.js installation is required.
 
 1. Visit [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases) and choose `pickwave-extension.zip` under **Assets** in the latest release. Extract it into a folder you plan to keep.
 2. Open `edge://extensions` or `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked**, select **the folder that directly contains `manifest.json`**, then pin Pickwave to your toolbar.
-4. Click the cat, paste the URL of your Pickwave site and choose **Connect and save**. Grant access and sign in to the site with this browser profile. Return to a video and reopen the extension.
+4. Click the cat to open the setup tab. Paste your Pickwave site URL, choose **Connect and save** and allow access when prompted. The extension checks the site automatically. If you're already signed in with this browser profile, you'll see your name.
+5. If you see **Connected · Sign in required**, choose **Sign in on Pickwave**. Return to the setup tab after signing in. It checks your account again without asking for the address. Once you see your name, open a video and click the cat to share it.
+
+**Updating an existing installation?** Extract the new ZIP into the same folder, overwrite the old files and click **Reload** for Pickwave on the extensions page. Keep the extension installed to retain your site and settings.
 
 [Running Pickwave locally?](https://github.com/LopoaySyen/pickwave/blob/main/README.en.md#run-locally) The default address is `http://127.0.0.1:5173`. To switch sites, use **Extension settings → Pickwave site → Change**. Accounts and history stay separate. Enable auto-mark again after switching.
 

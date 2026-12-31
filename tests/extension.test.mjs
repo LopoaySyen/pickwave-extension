@@ -30,8 +30,9 @@ test("the package and browser agree on the release and beta build number", () =>
   const beta = /^1\.0\.0-beta\.([1-9]\d*)$/.exec(pkg.version)
   if (beta) assert.equal(manifest.version, `1.0.0.${beta[1]}`)
   else {
-    assert.equal(pkg.version, "1.0.0-rc")
-    assert.equal(manifest.version, "1.0.0.3")
+    const rc = /^1\.0\.0-rc(?:\.([1-9]\d*))?$/.exec(pkg.version)
+    assert.ok(rc)
+    assert.equal(manifest.version, `1.0.0.${3 + Number(rc[1] || 0)}`)
   }
 })
 
@@ -50,6 +51,34 @@ test("the user can enter a site or paste a Pickwave page URL", () => {
   assert.equal(siteOrigin("https://my.example.org:8443/groups?x=1"), "https://my.example.org:8443")
   for (const value of ["", "not a site", "https://*", "https://*.example.org", "https://name:password@example.org", "file:///test"])
     assert.equal(siteOrigin(value), null)
+})
+
+test("initial setup runs outside the popup and saves only the verified origin", async t => {
+  const manifest = JSON.parse(source("manifest.json"))
+  assert.equal(manifest.options_page, "setup.html")
+  assert.match(source(manifest.options_page), /src="setup.js"/)
+  assert.match(source(manifest.action.default_popup), /src="popup.js"/)
+  const site = "https://example.org"
+  const writes = []
+  let granted = false
+  let allow
+  globalThis.chrome = {
+    permissions: {
+      contains: async () => false,
+      request: () => new Promise(resolve => { allow = () => { granted = true; resolve(true) } }),
+    },
+    storage: { local: { set: async values => writes.push(values) } },
+  }
+  t.after(() => { delete globalThis.chrome })
+  const result = saveSite(site, undefined, async origin => {
+    assert.ok(granted)
+    assert.equal(origin, site)
+    return { data: { shows: [], clubs: [], picks: [], user: account } }
+  })
+  assert.deepEqual(writes, [])
+  allow()
+  assert.deepEqual(await result, { account: account.name })
+  assert.deepEqual(writes, [{ site }])
 })
 
 test("permission and verification precede switching sites and turning off auto-mark", async t => {
@@ -80,7 +109,7 @@ test("permission and verification precede switching sites and turning off auto-m
   assert.equal(current, before)
   assert.equal(watching, true)
   assert.deepEqual(removed, [after + "/*"])
-  assert.equal(await saveSite(after, before, async () => ({ data: { shows: [], clubs: [], picks: [] } })), true)
+  assert.deepEqual(await saveSite(after, before, async () => ({ data: { shows: [], clubs: [], picks: [], user: null } })), { account: null })
   assert.equal(current, after)
   assert.equal(watching, false)
   assert(removed.includes(before + "/*") && removed.includes(video))

@@ -1,4 +1,4 @@
-import { siteOrigin, saveSite, siteGrant } from "./site.js"
+import { siteGrant } from "./site.js"
 import { parseSource, printDuration, readDuration, splitShare } from "./video.js"
 import { canWatch, requestClub, findMatch, originPattern, scriptId } from "./core.js"
 import { inspectPage } from "./page.js"
@@ -14,7 +14,7 @@ if (SITE) {
   $("account").href = home + "#mine"
   $("site-name").textContent = SITE
   $("destination").hidden = false
-  $("change-site").onclick = () => { location.search = "settings" }
+  $("change-site").onclick = () => chrome.runtime.openOptionsPage()
 }
 if (en) {
   document.documentElement.lang = "en"
@@ -82,7 +82,7 @@ function initPreferences() {
     preview()
   }
   $("settings").title = t("扩展设置", "Extension settings")
-  $("settings").hidden = location.search === "?settings"
+  $("settings").hidden = false
   $("settings").onclick = () => show(form.hidden)
   $("edit-rules").onclick = () => show(true)
   $("discard").onclick = () => show(false)
@@ -103,38 +103,6 @@ function initPreferences() {
     }
   }
   show(false)
-}
-
-function setup() {
-  $("notice").hidden = true
-  $("setup").hidden = false
-  const address = $("site")
-  address.value = SITE || ""
-  if (SITE) {
-    $("site-help").textContent = t("切换站点不会迁移记录。请在新站点登录，并为需要的视频平台重新开启自动标记。", "Switching sites keeps your history separate. Sign in to the new site and enable auto-mark again.")
-    $("cancel").hidden = false
-    $("cancel").onclick = () => { location.search = "" }
-  }
-  $("setup").onsubmit = async event => {
-    event.preventDefault()
-    error()
-    const site = siteOrigin(address.value)
-    if (!site) return error(t("请填写有效的 Pickwave 站点地址。", "Enter a valid Pickwave site address."))
-    address.value = site
-    $("connect").disabled = true
-    $("connect").textContent = t("正在连接…", "Connecting…")
-    try {
-      if (await saveSite(site, SITE, requestClub)) {
-        location.href = chrome.runtime.getURL("popup.html")
-        return
-      }
-      error(t("未获得站点访问权限，地址没有更改。", "Permission declined. Your site has not changed."))
-    } catch {
-      error(t("连接失败。请检查地址和站点是否可用。", "Could not connect. Check the address and try again."))
-    }
-    $("connect").disabled = false
-    $("connect").textContent = t("连接并保存", "Connect and save")
-  }
 }
 
 async function syncOptions(tab, platform) {
@@ -183,27 +151,33 @@ const english = {
 }
 
 async function start() {
-  initPreferences()
-  if (!SITE || location.search === "?settings" || !await chrome.permissions.contains(siteGrant(SITE))) {
-    setup()
+  if (!SITE || !await chrome.permissions.contains(siteGrant(SITE))) {
+    // The toolbar popup can close as soon as the permission prompt takes focus.
+    const setup = chrome.runtime.getURL("setup.html")
+    notice(t("连接你的放映室", "Connect to Pickwave"),
+      t("请在新标签页中完成连接。", "Finish connecting in the new tab."),
+      t("打开连接页", "Open setup"), setup)
+    await chrome.runtime.openOptionsPage()
     return
   }
+  initPreferences()
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
   const source = tab?.url && parseSource(tab.url)
-  if (!source || tab.incognito || new URL(tab.url).origin === SITE) {
+  const infoOnly = !source || tab.incognito || new URL(tab.url).origin === SITE
+  const { data } = await requestClub(SITE, undefined, infoOnly)
+  const account = data.user?.name
+  if (!account) return notice(t("站点已连接，待登录", "Connected · Sign in required"),
+    t("用这个浏览器登录，回到当前页面再打开扩展。", "Sign in with this browser, then reopen Pickwave here."),
+    t("去登录", "Sign in"))
+  $("account").textContent = account
+  $("account").hidden = false
+  if (infoOnly) {
     return notice(t("找点有趣的内容吧", "Find something to share"),
       t("在视频或作品页面点击扩展图标，就可以推荐给群友。", "Open a video or title page, then click Pickwave to share it."),
       t("打开放映厅", "Open Pickwave"))
   }
   const host = new URL(tab.url).hostname
   const platform = source.platform === "其他平台" ? host : (en ? english[source.platform] || source.platform : source.platform)
-  const { data } = await club()
-  const account = data.user?.name
-  if (!account) return notice(t("先登录同频放映室", "Sign in to Pickwave"),
-    t("用这个浏览器登录，回到当前页面再打开扩展。", "Sign in with this browser, then reopen Pickwave here."),
-    t("去登录", "Sign in"))
-  $("account").textContent = account
-  $("account").hidden = false
   await syncOptions(tab, platform)
   const existing = findMatch(data, tab.url)
   const pick = existing && data.picks.find(p => p.id === existing.id)

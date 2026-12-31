@@ -16,7 +16,17 @@ header{padding:10px 18px;background:var(--gold);border-bottom:1.5px solid var(--
 #language{font-size:12px;padding:5px}
 #settings{padding:5px;border-radius:50%}
 #settings:hover,#settings[aria-expanded=true]{background:#fff8}
-#setup,#preferences{padding:21px 21px 20px}
+.setup-page{width:100%;min-height:100vh;display:grid;place-items:center;padding:20px;background-color:#fffaf0}
+.setup-page main{width:min(100%,480px);min-width:0;background:var(--paper);border:2px solid;border-radius:22px;box-shadow:0 4px var(--ink);overflow:hidden}
+.setup-page header{padding:14px 24px}
+.setup-page .brand{display:flex;align-items:center;gap:8px}
+.setup-page #language{border:1.5px solid;border-radius:18px;padding:5px 12px;background:var(--paper)}
+#setup{padding:clamp(18px,5vw,30px)}
+#setup #status{background:#fff4cb;border-radius:12px;padding:12px 14px;margin:16px 0;overflow-wrap:anywhere}
+#setup #status.failure{background:#ffe9df;color:#902f16}
+#setup #status.success{background:#dff2e5;color:#184e37}
+#setup #detail:not(:empty){font-size:13px;margin-top:5px;color:var(--ink)}
+#preferences{padding:21px 21px 20px}
 #setup h1,#preferences h1{width:max-content;position:relative}
 #setup h1:after,#preferences h1:after{content:"";position:absolute;bottom:-1px;right:0;width:61%;height:4px;background:#ff5741;transform:rotate(-3deg);border-radius:60%}
 #setup p{color:var(--muted);line-height:1.6}
@@ -25,7 +35,7 @@ header{padding:10px 18px;background:var(--gold);border-bottom:1.5px solid var(--
 .connect-actions{display:flex;gap:10px}
 #site-help{margin:8px 0 18px;font-size:12px}
 .connect-actions .primary{margin:0;flex:1}
-#cancel,#discard{min-width:85px;border-radius:22px;border:1px solid var(--ink);background:white}
+#cancel,#discard,#check{min-width:85px;border-radius:22px;border:1px solid var(--ink);background:white}
 #preferences h1{margin-bottom:20px}
 #preferences h2{font-size:16px}
 #preferences .hint{font-size:12px;line-height:1.65;margin-top:6px}
