@@ -29,7 +29,10 @@ test("the package and browser agree on the release and beta build number", () =>
   assert.equal(manifest.version_name, pkg.version)
   const beta = /^1\.0\.0-beta\.([1-9]\d*)$/.exec(pkg.version)
   if (beta) assert.equal(manifest.version, `1.0.0.${beta[1]}`)
-  else assert.equal(pkg.version, "1.0.0-rc")
+  else {
+    assert.equal(pkg.version, "1.0.0-rc")
+    assert.equal(manifest.version, "1.0.0.3")
+  }
 })
 
 test("the extension starts without host, history or cookie access", () => {

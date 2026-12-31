@@ -17,9 +17,9 @@ Found a slow train to the sea that both *Movie night* and *Day trips* would love
 
 ## Install
 
-The **beta** runs in desktop **Chrome and Edge**. Extract the download and load it directly. No build or Node.js installation is required.
+The **`1.0.0-rc` launch release** runs in desktop **Chrome and Edge**. Extract the download and load it directly. No build or Node.js installation is required.
 
-1. Visit [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases) and choose `pickwave-extension.zip` under **Assets** in the newest beta. Extract it into a folder you plan to keep.
+1. Visit [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases) and choose `pickwave-extension.zip` under **Assets** in the latest release. Extract it into a folder you plan to keep.
 2. Open `edge://extensions` or `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked**, select **the folder that directly contains `manifest.json`**, then pin Pickwave to your toolbar.
 4. Click the cat, paste the URL of your Pickwave site and choose **Connect and save**. Grant access and sign in to the site with this browser profile. Return to a video and reopen the extension.
@@ -51,7 +51,7 @@ Undo a mark in **My library → Watched**. The website has a separate setting fo
 
 ## Development and license
 
-Before launch, increment only the number in `1.0.0-beta.N` and mark each GitHub release as a pre-release. Reserve `1.0.0-rc` for launch. Keep the package version and the manifest’s `version_name` in sync. Increment the last component of the numeric manifest `version` for each release.
+The pre-launch builds used `1.0.0-beta.N`. The launch release is `1.0.0-rc`. Keep the package version and the manifest’s `version_name` in sync. Increment the last component of the numeric manifest `version` for each release.
 
 Load [extension](extension) directly. After editing, reload the extension and refresh the video page. Run `npm test` with Node.js 22.13 or later. The tests have no third-party dependencies.
 
