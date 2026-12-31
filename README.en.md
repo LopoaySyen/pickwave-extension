@@ -17,9 +17,9 @@ Found a slow train to the sea that both *Movie night* and *Day trips* would love
 
 ## Install
 
-Use desktop **Chrome or Edge**. The download is ready to load. No build or Node.js installation is required.
+The **beta** runs in desktop **Chrome and Edge**. Extract the download and load it directly. No build or Node.js installation is required.
 
-1. Visit [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases) and choose `pickwave-extension.zip` under **Assets** in the latest release. Extract it into a folder you plan to keep.
+1. Visit [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases) and choose `pickwave-extension.zip` under **Assets** in the newest beta. Extract it into a folder you plan to keep.
 2. Open `edge://extensions` or `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked**, select **the folder that directly contains `manifest.json`**, then pin Pickwave to your toolbar.
 4. Click the cat, paste the URL of your Pickwave site and choose **Connect and save**. Grant access and sign in to the site with this browser profile. Return to a video and reopen the extension.

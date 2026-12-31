@@ -17,9 +17,9 @@
 
 ## 安装
 
-适用于桌面版 **Chrome 和 Edge**。下载的文件已经可以加载，无需安装 Node.js。
+当前为 **Beta 测试版**，适用于桌面版 **Chrome 和 Edge**。下载后解压即可加载，无需安装 Node.js。
 
-1. 打开 [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases)，在最新版本的 **Assets** 中选择 `pickwave-extension.zip`。下载后解压到打算长期保留的文件夹。
+1. 打开 [GitHub Releases](https://github.com/LopoaySyen/pickwave-extension/releases)，在最新测试版的 **Assets** 中选择 `pickwave-extension.zip`。下载后解压到打算长期保留的文件夹。
 2. 打开 `edge://extensions` 或 `chrome://extensions`，开启「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择**能直接看到 `manifest.json` 的文件夹**，再将 Pickwave 固定到工具栏。
 4. 点黑猫，粘贴你使用的 Pickwave 站点地址，点击「连接并保存」并确认浏览器授权。用同一个浏览器配置文件登录该站点，回到视频页重新打开扩展。
